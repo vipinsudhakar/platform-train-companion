@@ -309,6 +309,7 @@ figure svg {
   }
 
   h1.name-board,
+  :lang(ta) h1.name-board,
   .name-board-name {
     font-size: 2.5rem;
   }

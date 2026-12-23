@@ -288,6 +288,13 @@ input[type="range"] {
   background: var(--paper);
 }
 
+.error-summary ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+  padding-inline-start: 1.25rem;
+}
+
 summary {
   min-height: var(--touch);
   padding: 0.75rem 0;
@@ -406,6 +413,20 @@ thead th {
 
 .stop[data-mine] .stop-name { font-weight: 800; }
 .stop[data-mine] .stop-platform { color: inherit; }
+
+/* Tamil words are longer, so the tightest places get slightly smaller letters */
+
+:lang(ta) h1.name-board {
+  font-size: 1.375rem;
+}
+
+:lang(ta) table {
+  font-size: 0.875rem;
+}
+
+:lang(ta) thead th {
+  font-size: 0.8125rem;
+}
 
 /* Coach drawings. The script draws them, these classes colour them. */
 
