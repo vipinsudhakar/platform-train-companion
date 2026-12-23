@@ -26,6 +26,10 @@ questions, it probably shouldn't be there.
 
 ## Behaviour
 - **Form:** train picker, coach, from, to, boarding date, and a "Try an example journey" button. Says which trains are covered.
+- **Form submit:** plain GET to `journey.html`, so the fields become the shareable URL.
+- **Journey page order:** the coach part is on top until the train leaves the boarding station, then the station part moves
+  up. The script moves the elements inside `#journey-parts`, so reading order and visual order stay the same.
+- **Station names:** the yellow board always shows Tamil and English. Everywhere else uses the chosen language.
 - **Time:** always IST, whatever the device says. Stops have a day number. Start date = boarding date minus
   (boarding stop's departure day - 1). Case: Erode 00:25 on 12674.
 - **Position:** never faked. Say "between Perambur and Chennai Central".
@@ -57,7 +61,7 @@ packages, frameworks or a CDN. Keep the CSS simple enough to explain in a viva.
 
 ## Progress
 - [x] 1. Train data, time logic, tests (PR #1). `js/data/trains.js` says where each number came from
-- [ ] 2. HTML pages
+- [x] 2. HTML pages (PR #2). Buttons, dropdowns and the journey view do nothing until chunks 4 to 6
 - [ ] 3. CSS theme and modes (show V phone screenshots before polishing)
 - [ ] 4. Form, languages, storage
 - [ ] 5. Coach map
@@ -68,7 +72,8 @@ packages, frameworks or a CDN. Keep the CSS simple enough to explain in a viva.
 - All three trains run daily. No source shows a reversal on the way, so the engine always faces the next stop.
 - 12673 at Jolarpettai: ConfirmTkt and RailYatri say 01:03 (used), EaseMyTrip and TotalTrainInfo 01:10, etrain 01:13.
 - Perambur to Chennai Central is 6 km in 35 minutes. Timetables have slack, which is why positions stay "between X and Y".
+- `stations.html` is hand-editable HTML. If a time changes in `trains.js`, change it there too: a test fails if they differ.
 
 ## Open
-- Tamil station names in `js/data/stations.js` are unchecked.
-- Who checks the Tamil · review dates · whether a report or ppt is needed
+- Tamil: V checked the 14 station names. The text in `strings.js` (chunk 4) still needs checking
+- Review dates · whether a report or ppt is needed

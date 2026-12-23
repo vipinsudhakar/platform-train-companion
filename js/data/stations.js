@@ -1,4 +1,4 @@
-// Tamil names still need checking by a Tamil reader.
+// Tamil names checked by Vipin, 23 December 2026.
 window.Platform = window.Platform || {};
 
 Platform.stations = {

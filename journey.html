@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="journey.title">Your journey | Platform</title>
+  <meta name="description" content="Where your coach is, and how far away your station is.">
+  <script src="js/data/trains.js" defer></script>
+  <script src="js/data/stations.js" defer></script>
+  <script src="js/time.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to the main part</a>
+
+  <header class="site-header">
+    <a class="site-name" href="index.html">Platform</a>
+
+    <nav aria-label="Main" data-i18n-label="nav.label">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.start">Start</a></li>
+        <li><a href="stations.html" data-i18n="nav.timetables">Timetables</a></li>
+        <li><a href="help.html" data-i18n="nav.help">Help</a></li>
+      </ul>
+    </nav>
+
+    <div class="display-settings">
+      <div class="languages" role="group" aria-label="Language" data-i18n-label="settings.language">
+        <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-language="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+      </div>
+      <button type="button" id="large-text" aria-pressed="false" data-i18n="settings.largeText">Larger text</button>
+      <button type="button" id="high-contrast" aria-pressed="false" data-i18n="settings.highContrast">High contrast</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 id="journey-heading" data-i18n="journey.heading">Your journey</h1>
+
+    <noscript>
+      <p class="notice">This page needs JavaScript. The <a href="stations.html">timetables</a> and <a href="help.html">help</a> work without it.</p>
+    </noscript>
+
+    <!-- Always in the page, so screen readers announce text the moment it's added. -->
+    <div class="station-alert" id="station-alert" role="alert"></div>
+
+    <!-- Shown when the address has no journey in it, or one that doesn't make sense. -->
+    <section id="no-journey" aria-labelledby="no-journey-heading">
+      <h2 id="no-journey-heading" data-i18n="journey.none.heading">No journey to show yet</h2>
+      <p data-i18n="journey.none.text">Choose your train and coach first.</p>
+      <p><a href="index.html" data-i18n="journey.none.link">Choose my train</a></p>
+    </section>
+
+    <div id="journey" hidden>
+      <p id="journey-summary"></p>
+
+      <!-- The coach is first until the train leaves the boarding station. Then the script moves it below the station. -->
+      <div id="journey-parts">
+        <section id="coach-part" aria-labelledby="coach-heading">
+          <h2 id="coach-heading" data-i18n="coach.heading">Where is my coach?</h2>
+          <p class="answer" id="coach-answer"></p>
+          <p id="engine-end"></p>
+          <p class="notice" data-i18n="coach.check">The order can change on the day. Check the display board on the platform.</p>
+
+          <figure>
+            <div id="train-whole"></div>
+            <div id="train-close"></div>
+            <figcaption data-i18n="coach.caption">The whole train, then the coaches around yours.</figcaption>
+          </figure>
+          <button type="button" id="flip-train" aria-pressed="false" data-i18n="coach.flip">Turn the drawing around</button>
+        </section>
+
+        <section id="station-part" aria-labelledby="station-heading">
+          <h2 id="station-heading" data-i18n="station.heading">Is my station next?</h2>
+
+          <div class="name-board">
+            <p class="name-board-label" id="board-label"></p>
+            <p class="name-board-name" id="board-ta" lang="ta"></p>
+            <p class="name-board-name" id="board-en" lang="en"></p>
+          </div>
+          <p class="answer" id="station-answer"></p>
+          <p id="train-position"></p>
+
+          <form id="tap-form">
+            <label for="tap-station" data-i18n="tap.label">Which station are you at?</label>
+            <select id="tap-station"></select>
+            <button type="submit" class="primary" data-i18n="tap.button">We are at this station now</button>
+            <p class="hint" data-i18n="tap.hint">Tap this when the train stops. It fixes the times if you're running late.</p>
+          </form>
+
+          <details>
+            <summary data-i18n="delay.summary">I know how late the train is</summary>
+            <form id="delay-form">
+              <label for="delay" data-i18n="delay.label">Minutes late</label>
+              <input type="number" id="delay" min="0" max="1440" step="1" value="0" inputmode="numeric" aria-describedby="delay-error">
+              <p class="error" id="delay-error" hidden></p>
+              <button type="submit" data-i18n="delay.button">Use this</button>
+            </form>
+          </details>
+
+          <h3 id="stops-heading" data-i18n="stops.heading">All stops</h3>
+          <ol id="timeline" aria-labelledby="stops-heading"></ol>
+        </section>
+      </div>
+
+      <section aria-labelledby="alerts-heading">
+        <h2 id="alerts-heading" data-i18n="alerts.heading">Warn me before my station</h2>
+        <p data-i18n="alerts.text">You'll see a warning when your station is next, and again about 10 minutes before.</p>
+        <button type="button" id="alert-sound" aria-pressed="false" data-i18n="alerts.sound">Turn on sound</button>
+        <p class="notice" data-i18n="alerts.limits">This is not an alarm clock. Warnings stop if your screen locks or you close this page.</p>
+      </section>
+
+      <section aria-labelledby="share-heading">
+        <h2 id="share-heading" data-i18n="share.heading">Send this journey to someone</h2>
+        <p data-i18n="share.text">They'll open this page with the train and coach already filled in.</p>
+        <button type="button" id="share" data-i18n="share.button">Share the link</button>
+        <p id="share-status" role="status"></p>
+      </section>
+
+      <section aria-labelledby="preview-heading">
+        <h2 id="preview-heading" data-i18n="preview.heading">Preview the journey</h2>
+        <p data-i18n="preview.text">Move the slider to see what this page shows later on. It uses a pretend time.</p>
+        <label for="preview" data-i18n="preview.label">Pretend time</label>
+        <input type="range" id="preview" min="0" max="100" value="0" step="1">
+        <output id="preview-time" for="preview"></output>
+        <button type="button" id="preview-stop" data-i18n="preview.stop" hidden>Go back to the real time</button>
+      </section>
+    </div>
+
+    <!-- One row of the list of stops. The script copies it once per stop. -->
+    <template id="stop-template">
+      <li class="stop">
+        <span class="stop-name"></span>
+        <time class="stop-time"></time>
+        <span class="stop-platform"></span>
+        <span class="stop-status"></span>
+      </li>
+    </template>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.source">Times are from stored timetables, checked on 23 December 2026. This site can't see where your train is.</p>
+    <p data-i18n="footer.board">Always check the display board at the station.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="home.title">Find your coach and your station | Platform</title>
+  <meta name="description" content="Find where your coach stops and know when your station is next. For three trains between Coimbatore and Chennai.">
+  <script src="js/data/trains.js" defer></script>
+  <script src="js/data/stations.js" defer></script>
+  <script src="js/time.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to the main part</a>
+
+  <header class="site-header">
+    <a class="site-name" href="index.html">Platform</a>
+
+    <nav aria-label="Main" data-i18n-label="nav.label">
+      <ul>
+        <li><a href="index.html" aria-current="page" data-i18n="nav.start">Start</a></li>
+        <li><a href="stations.html" data-i18n="nav.timetables">Timetables</a></li>
+        <li><a href="help.html" data-i18n="nav.help">Help</a></li>
+      </ul>
+    </nav>
+
+    <div class="display-settings">
+      <div class="languages" role="group" aria-label="Language" data-i18n-label="settings.language">
+        <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-language="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+      </div>
+      <button type="button" id="large-text" aria-pressed="false" data-i18n="settings.largeText">Larger text</button>
+      <button type="button" id="high-contrast" aria-pressed="false" data-i18n="settings.highContrast">High contrast</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 data-i18n="home.heading">Find your coach. Know your station.</h1>
+    <p data-i18n="home.intro">Tell us your train and we'll show you where your coach is, and warn you before your station.</p>
+
+    <noscript>
+      <p class="notice">This page needs JavaScript. The <a href="stations.html">timetables</a> and <a href="help.html">help</a> work without it.</p>
+    </noscript>
+
+    <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+      <h2 data-i18n="form.errors">Please fix these first</h2>
+      <ul id="error-list"></ul>
+    </div>
+
+    <form id="journey-form" action="journey.html" method="get">
+      <fieldset aria-describedby="train-hint train-error">
+        <legend data-i18n="form.train">Which train?</legend>
+        <p class="hint" id="train-hint" data-i18n="form.train.hint">Only these three trains are covered for now.</p>
+        <div class="train-choice">
+          <input type="radio" name="train" id="train-12676" value="12676" required>
+          <label for="train-12676">
+            <strong><span class="train-number">12676</span> <span data-i18n="train.12676">Kovai Express</span></strong>
+            <span class="train-route" data-i18n="train.12676.route">Coimbatore Jn to MGR Chennai Central, leaves at 15:15</span>
+          </label>
+        </div>
+        <div class="train-choice">
+          <input type="radio" name="train" id="train-12674" value="12674" required>
+          <label for="train-12674">
+            <strong><span class="train-number">12674</span> <span data-i18n="train.12674">Cheran Express</span></strong>
+            <span class="train-route" data-i18n="train.12674.route">Coimbatore Jn to MGR Chennai Central, leaves at 22:50</span>
+          </label>
+        </div>
+        <div class="train-choice">
+          <input type="radio" name="train" id="train-12673" value="12673" required>
+          <label for="train-12673">
+            <strong><span class="train-number">12673</span> <span data-i18n="train.12673">Cheran Express</span></strong>
+            <span class="train-route" data-i18n="train.12673.route">MGR Chennai Central to Coimbatore Jn, leaves at 22:00</span>
+          </label>
+        </div>
+        <p class="error" id="train-error" hidden></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="from" data-i18n="form.from">Where do you get on?</label>
+        <select id="from" name="from" required aria-describedby="from-error">
+          <option value="" data-i18n="form.chooseTrain">Choose a train first</option>
+        </select>
+        <p class="error" id="from-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="to" data-i18n="form.to">Where do you get off?</label>
+        <select id="to" name="to" required aria-describedby="to-error">
+          <option value="" data-i18n="form.chooseTrain">Choose a train first</option>
+        </select>
+        <p class="error" id="to-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="coach" data-i18n="form.coach">Which coach?</label>
+        <p class="hint" id="coach-hint" data-i18n="form.coach.hint">It's on your ticket, like C1, S4 or B2. No coach on your ticket? Choose General.</p>
+        <select id="coach" name="coach" required aria-describedby="coach-hint coach-error">
+          <option value="" data-i18n="form.chooseTrain">Choose a train first</option>
+        </select>
+        <p class="error" id="coach-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="date" data-i18n="form.date">Which day do you get on?</label>
+        <p class="hint" id="date-hint" data-i18n="form.date.hint">Boarding after midnight? Choose the new day's date.</p>
+        <input type="date" id="date" name="date" required aria-describedby="date-hint date-error">
+        <p class="error" id="date-error" hidden></p>
+      </div>
+
+      <button type="submit" class="primary" data-i18n="form.submit">Show my journey</button>
+    </form>
+
+    <section aria-labelledby="example-heading">
+      <h2 id="example-heading" data-i18n="home.example.heading">Just looking?</h2>
+      <p data-i18n="home.example.text">See a journey from Tiruppur to Salem on the Kovai Express.</p>
+      <button type="button" id="example-journey" data-i18n="home.example.button">Try an example journey</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.source">Times are from stored timetables, checked on 23 December 2026. This site can't see where your train is.</p>
+    <p data-i18n="footer.board">Always check the display board at the station.</p>
+  </footer>
+</body>
+</html>
