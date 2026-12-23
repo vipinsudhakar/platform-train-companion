@@ -30,6 +30,10 @@ questions, it probably shouldn't be there.
 - **Journey page order:** the coach part is on top until the train leaves the boarding station, then the station part moves
   up. The script moves the elements inside `#journey-parts`, so reading order and visual order stay the same.
 - **Station names:** the yellow board always shows Tamil and English. Everywhere else uses the chosen language.
+- **Answers survive Back and refresh** because `form.js` keeps them in the home page's own address, without the language.
+- **Language order:** the link's `lang`, then the choice saved on the device, then English.
+- **Checking a journey:** `Platform.form.validate(values, now)` is for the journey page too. A journey counts as over a day
+  after its arrival time, in case the train is very late.
 - **Time:** always IST, whatever the device says. Stops have a day number. Start date = boarding date minus
   (boarding stop's departure day - 1). Case: Erode 00:25 on 12674.
 - **Position:** never faked. Say "between Perambur and Chennai Central".
@@ -56,6 +60,7 @@ identical cards. Must not look AI-made.
 - Coach drawings: `<g class="coach">` holding a `.coach-shape` and a `.coach-label`, plus `is-mine`, `is-engine` or
   `is-closed` (not for passengers).
 - Invalid fields: `aria-invalid="true"`. The error text goes in the matching `#...-error`.
+- Scripts that write their own text use `Platform.i18n.t()` and redo it in `Platform.i18n.onChange()`.
 - Put a non-breaking space between a number and its word ("2 stops"), so the big sentences wrap well.
 
 ## Design tool
@@ -71,7 +76,7 @@ packages, frameworks or a CDN. Keep the CSS simple enough to explain in a viva.
 - [x] 1. Train data, time logic, tests (PR #1). `js/data/trains.js` says where each number came from
 - [x] 2. HTML pages (PR #2). Buttons, dropdowns and the journey view do nothing until chunks 4 to 6
 - [x] 3. CSS theme and modes (PR #3). V still has to react to the look before it's polished in chunk 7
-- [ ] 4. Form, languages, storage
+- [x] 4. Form, languages, storage (PR #4). `storage.js` also runs the larger text and high contrast buttons
 - [ ] 5. Coach map
 - [ ] 6. Timeline, tap button, alerts, preview, sharing
 - [ ] 7. Accessibility pass
@@ -83,5 +88,6 @@ packages, frameworks or a CDN. Keep the CSS simple enough to explain in a viva.
 - `stations.html` is hand-editable HTML. If a time changes in `trains.js`, change it there too: a test fails if they differ.
 
 ## Open
-- Tamil: V checked the 14 station names. The text in `strings.js` (chunk 4) still needs checking
+- Tamil: V checked the 14 station names. **All the Tamil in `strings.js` was written by Claude and is unchecked**
+- For chunk 7: the Tamil timetable's platform column needs a sideways swipe at 360 px
 - Review dates · whether a report or ppt is needed

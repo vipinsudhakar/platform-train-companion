@@ -10,9 +10,13 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/modes.css">
-  <script src="js/data/trains.js" defer></script>
+  <script src="js/storage.js"></script>
+  <script src="js/data/strings.js" defer></script>
   <script src="js/data/stations.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/data/trains.js" defer></script>
   <script src="js/time.js" defer></script>
+  <script src="js/form.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to the main part</a>
@@ -53,6 +57,7 @@
     </div>
 
     <form id="journey-form" action="journey.html" method="get">
+      <input type="hidden" name="lang" value="en">
       <fieldset aria-describedby="train-hint train-error">
         <legend data-i18n="form.train">Which train?</legend>
         <p class="hint" id="train-hint" data-i18n="form.train.hint">Only these three trains are covered for now.</p>
