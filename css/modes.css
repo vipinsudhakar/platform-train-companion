@@ -1,0 +1,68 @@
+/* Display modes. The buttons in the header set data-text and data-contrast on <html>. */
+
+/* Everything is sized in rem, so this one line scales the whole site. */
+[data-text="large"] {
+  --touch: 2.25rem; /* still 52px tall, so the header doesn't fill the screen */
+  font-size: 143.75%; /* 23px */
+}
+
+[data-text="large"] .site-header button {
+  padding-inline: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+/* Black on white, thick lines, no tints. The board stays yellow: black on yellow is already very strong. */
+[data-contrast="high"] {
+  --board: #FFD500;
+  --ink: #000000;
+  --ink-soft: #000000;
+  --blue: #000000;
+  --blue-dark: #000000;
+  --blue-tint: #FFFFFF;
+  --page: #FFFFFF;
+  --line: #000000;
+  --error: #8A0000;
+  --line-width: 3px;
+}
+
+[data-contrast="high"] #large-text,
+[data-contrast="high"] #high-contrast {
+  border-width: var(--line-width);
+}
+
+[data-contrast="high"] button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+[data-contrast="high"] .train-choice:has(input:checked) {
+  outline: 3px solid var(--ink);
+}
+
+/* Windows high-contrast themes replace our colours, so draw the marks with borders they keep. */
+@media (forced-colors: active) {
+  .stop::before,
+  .stop::after {
+    forced-color-adjust: none;
+  }
+
+  .stop[data-mine],
+  .train-choice:has(input:checked) {
+    outline: 3px solid Highlight;
+  }
+
+  button[aria-pressed="true"] {
+    border-width: 5px;
+  }
+}
+
+/* Movement only for people who haven't asked for less of it */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  button {
+    transition: background-color 150ms ease-out;
+  }
+}

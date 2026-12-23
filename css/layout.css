@@ -1,0 +1,340 @@
+/* Layout. Written for a small phone first, then given more room on wider screens. */
+
+.site-header,
+main,
+.site-footer {
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.skip-link,
+.skip-link:hover {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 2;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Header: a wrapping row, in the same order as the HTML so the Tab key never jumps around */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  align-items: center;
+  padding-block: 0.5rem;
+}
+
+.site-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  margin-inline-end: auto;
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-header nav,
+.display-settings {
+  flex-basis: 100%;
+}
+
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 600;
+}
+
+.site-header nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration-thickness: 4px;
+}
+
+.languages,
+.display-settings {
+  display: flex;
+}
+
+.languages button {
+  padding-inline: 0.75rem;
+}
+
+.languages button:first-child {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.languages button:last-child {
+  border-inline-start: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.display-settings {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.display-settings button {
+  flex: 1 1 auto;
+  padding-inline: 0.5rem;
+}
+
+/* Page */
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 0.75rem 3rem;
+}
+
+main section,
+#journey,
+#journey-parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+  align-content: start;
+}
+
+#journey,
+#journey-parts {
+  gap: 2.5rem;
+}
+
+main section > ul,
+main section > ol:not(#timeline) {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.5rem;
+}
+
+section > button,
+section > p > a {
+  justify-self: start;
+}
+
+section[id] {
+  scroll-margin-block-start: 1rem;
+}
+
+.site-footer {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.5rem 3rem;
+  border-block-start: 3px solid var(--ink);
+}
+
+/* Forms */
+
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+#tap-form,
+#delay-form {
+  gap: 0.625rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+}
+
+.field select,
+.field input,
+#tap-station,
+#preview {
+  width: 100%;
+}
+
+#delay {
+  max-width: 8rem;
+}
+
+fieldset .hint {
+  margin-block: 0.25rem 0.625rem;
+}
+
+.train-choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  padding-inline-start: 0.875rem;
+}
+
+/* Neighbouring rows share one line instead of drawing two */
+.train-choice + .train-choice {
+  margin-block-start: calc(var(--line-width) * -1);
+}
+
+.train-choice:has(input:checked) {
+  position: relative;
+}
+
+.train-choice label {
+  padding: 0.75rem;
+}
+
+/* Timetables */
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+main > nav ul {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+main > nav a {
+  display: inline-block;
+  padding-block: 0.75rem;
+}
+
+/* Journey */
+
+/* Takes no space while empty, but stays in the page so screen readers are ready for it */
+.station-alert:empty {
+  position: absolute;
+}
+
+.station-alert:not(:empty) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+figure {
+  display: grid;
+  gap: 0.75rem;
+}
+
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#timeline {
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 0.75rem;
+  padding: 0.75rem 0.5rem 0.75rem 2.25rem;
+}
+
+.stop-status:empty {
+  display: none;
+}
+
+.stop-time {
+  text-align: end;
+}
+
+.stop-platform {
+  grid-column: 1;
+}
+
+.stop-status {
+  grid-column: 2;
+  text-align: end;
+}
+
+/* Tablets and laptops */
+
+@media (min-width: 48rem) {
+  .site-header,
+  .site-footer {
+    max-width: 64rem;
+  }
+
+  .site-header {
+    gap: 0.5rem 1.5rem;
+  }
+
+  .site-name {
+    margin-inline-end: 0;
+  }
+
+  .site-header nav,
+  .display-settings {
+    flex-basis: auto;
+  }
+
+  .site-header nav {
+    margin-inline-end: auto;
+  }
+
+  .display-settings button {
+    padding-inline: 1rem;
+  }
+
+  .name-board {
+    padding: 2rem;
+  }
+
+  h1.name-board,
+  .name-board-name {
+    font-size: 2.5rem;
+  }
+
+  #journey-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #journey-form fieldset,
+  #journey-form > button {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  /* Only the journey page has two parts worth seeing side by side */
+  main:has(#journey:not([hidden])) {
+    max-width: 64rem;
+  }
+
+  #journey-parts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  #journey > section {
+    max-width: 38rem;
+  }
+}

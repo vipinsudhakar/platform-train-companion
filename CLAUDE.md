@@ -50,6 +50,14 @@ Yellow name board `#F6C400` with heavy ink `#15171A` lettering in Tamil and Engl
 `#1D4380`, pale grey `#F3F5F7`, everything else quiet. No gradients, glass, emoji icons, marketing hero or rows of
 identical cards. Must not look AI-made.
 
+### What the CSS expects from the scripts
+- `<html>`: `data-text="large"` and `data-contrast="high"`. Remove the attribute for normal.
+- Each `.stop`: `data-state` is `past`, `here`, `next` or `ahead`. `data-mine` marks the passenger's station.
+- Coach drawings: `<g class="coach">` holding a `.coach-shape` and a `.coach-label`, plus `is-mine`, `is-engine` or
+  `is-closed` (not for passengers).
+- Invalid fields: `aria-invalid="true"`. The error text goes in the matching `#...-error`.
+- Put a non-breaking space between a number and its word ("2 stops"), so the big sentences wrap well.
+
 ## Design tool
 The impeccable skill is used as a guide. Not `overdrive`, `bolder`, `delight`, `hooks` or `live`. Ignore advice to add
 packages, frameworks or a CDN. Keep the CSS simple enough to explain in a viva.
@@ -62,7 +70,7 @@ packages, frameworks or a CDN. Keep the CSS simple enough to explain in a viva.
 ## Progress
 - [x] 1. Train data, time logic, tests (PR #1). `js/data/trains.js` says where each number came from
 - [x] 2. HTML pages (PR #2). Buttons, dropdowns and the journey view do nothing until chunks 4 to 6
-- [ ] 3. CSS theme and modes (show V phone screenshots before polishing)
+- [x] 3. CSS theme and modes (PR #3). V still has to react to the look before it's polished in chunk 7
 - [ ] 4. Form, languages, storage
 - [ ] 5. Coach map
 - [ ] 6. Timeline, tap button, alerts, preview, sharing
