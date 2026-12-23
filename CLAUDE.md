@@ -56,7 +56,7 @@ packages, frameworks or a CDN. Keep the CSS simple enough to explain in a viva.
 - Tests: `node --test`
 
 ## Progress
-- [ ] 1. Train data, time logic, tests
+- [x] 1. Train data, time logic, tests (PR #1). `js/data/trains.js` says where each number came from
 - [ ] 2. HTML pages
 - [ ] 3. CSS theme and modes (show V phone screenshots before polishing)
 - [ ] 4. Form, languages, storage
@@ -64,5 +64,11 @@ packages, frameworks or a CDN. Keep the CSS simple enough to explain in a viva.
 - [ ] 6. Timeline, tap button, alerts, preview, sharing
 - [ ] 7. Accessibility pass
 
+## Found out
+- All three trains run daily. No source shows a reversal on the way, so the engine always faces the next stop.
+- 12673 at Jolarpettai: ConfirmTkt and RailYatri say 01:03 (used), EaseMyTrip and TotalTrainInfo 01:10, etrain 01:13.
+- Perambur to Chennai Central is 6 km in 35 minutes. Timetables have slack, which is why positions stay "between X and Y".
+
 ## Open
+- Tamil station names in `js/data/stations.js` are unchecked.
 - Who checks the Tamil · review dates · whether a report or ppt is needed
