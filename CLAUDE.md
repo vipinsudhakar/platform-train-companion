@@ -1,0 +1,68 @@
+# Platform: An Accessible Train Journey Companion
+
+UI design course project, team B13. This file is the agreed spec and the state between sessions.
+Update it whenever a decision changes, and update Progress at the end of every chunk of work. This repo is public.
+
+## What it's for
+Two questions: **where is my coach?** and **is my station next?** Designed for the traveller, any age.
+Test for every screen: a grandmother on a cheap phone, in sunlight, in a hurry. If it doesn't help with those two
+questions, it probably shouldn't be there.
+
+## Fixed rules
+- Plain HTML5, CSS3, JS. No frameworks, packages, CDN or build step.
+- Must work by double-clicking `index.html`: classic scripts, data in `.js` files, no `fetch()`, no ES modules.
+- No inline CSS or JS. Scripts share one global, `Platform`. Translatable text is marked with `data-i18n`.
+- Languages: English and Tamil. A Tamil reader must check every string before it counts as done.
+- Never call anything "live", "smart" or "AI-powered". No PNR field.
+- Never invent train data. Look it up in two places.
+- Never say left or right for the coach position.
+- Never show meaning by colour alone.
+
+## Files, by owner (each member must be able to explain their part)
+- Harshith: `index.html`, `journey.html`, `stations.html`, `help.html`
+- Rithvik: `css/base.css` (theme), `css/layout.css` (responsive), `css/modes.css` (high contrast, large text)
+- Vipin: `js/data/{trains,stations,strings}.js`, `js/{time,form,coach-map,timeline,alerts,i18n,storage}.js`
+- Shared: `fonts/` (Anek Latin, Anek Tamil, self-hosted), `tests/`
+
+## Behaviour
+- **Form:** train picker, coach, from, to, boarding date, and a "Try an example journey" button. Says which trains are covered.
+- **Time:** always IST, whatever the device says. Stops have a day number. Start date = boarding date minus
+  (boarding stop's departure day - 1). Case: Erode 00:25 on 12674.
+- **Position:** never faked. Say "between Perambur and Chennai Central".
+- **Late trains:** "We are at this station now" button. Delay = now minus scheduled arrival, never below 0 (departure at the
+  first station). It suggests the expected station and lets the user change it. The timeline can't go back before a
+  tapped stop. Typing minutes is the backup. No GPS.
+- **Coach sentence:** "C1 is the 4th coach behind the engine, near the front. The engine is at the end towards Tiruppur."
+  Flip button on the drawing. "Check the display board" is always visible.
+- **General coaches (GN):** highlight all of them and list positions. ENG, PWR, GRD and PC can't be picked.
+- **Alerts:** station is next, then about 10 minutes before arrival. Merged if they'd land together. On screen, announced to
+  screen readers, and sound once turned on. A helper, not an alarm: the site says alerts stop if the screen locks or the page closes.
+- **Share:** the URL holds train, coach, from, to, date and language only. Delay and display settings stay in localStorage.
+  Say links don't work when the site is opened as a local file.
+- **Preview slider:** moves a pretend clock, clearly labelled as a preview.
+
+## Look
+Yellow name board `#F6C400` with heavy ink `#15171A` lettering in Tamil and English is the one bold element. Coach blue
+`#1D4380`, pale grey `#F3F5F7`, everything else quiet. No gradients, glass, emoji icons, marketing hero or rows of
+identical cards. Must not look AI-made.
+
+## Design tool
+The impeccable skill is used as a guide. Not `overdrive`, `bolder`, `delight`, `hooks` or `live`. Ignore advice to add
+packages, frameworks or a CDN. Keep the CSS simple enough to explain in a viva.
+
+## Workflow
+- One branch and PR per chunk; another Claude reviews on GitHub. Never push to main. No AI attribution anywhere.
+- Don't touch Claude Code settings. Hosting on GitHub Pages needs V's yes.
+- Tests: `node --test`
+
+## Progress
+- [ ] 1. Train data, time logic, tests
+- [ ] 2. HTML pages
+- [ ] 3. CSS theme and modes (show V phone screenshots before polishing)
+- [ ] 4. Form, languages, storage
+- [ ] 5. Coach map
+- [ ] 6. Timeline, tap button, alerts, preview, sharing
+- [ ] 7. Accessibility pass
+
+## Open
+- Who checks the Tamil · review dates · whether a report or ppt is needed
