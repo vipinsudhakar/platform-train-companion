@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="journey.title">Your journey | Platform</title>
   <meta name="description" content="Where your coach is, and how far away your station is.">
+  <meta name="theme-color" content="#F3F5F7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/modes.css">
   <script src="js/data/trains.js" defer></script>
   <script src="js/data/stations.js" defer></script>
   <script src="js/time.js" defer></script>
@@ -15,6 +20,11 @@
   <header class="site-header">
     <a class="site-name" href="index.html">Platform</a>
 
+    <div class="languages" role="group" aria-label="Language" data-i18n-label="settings.language">
+      <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" data-language="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+    </div>
+
     <nav aria-label="Main" data-i18n-label="nav.label">
       <ul>
         <li><a href="index.html" data-i18n="nav.start">Start</a></li>
@@ -24,10 +34,6 @@
     </nav>
 
     <div class="display-settings">
-      <div class="languages" role="group" aria-label="Language" data-i18n-label="settings.language">
-        <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
-        <button type="button" data-language="ta" lang="ta" aria-pressed="false">தமிழ்</button>
-      </div>
       <button type="button" id="large-text" aria-pressed="false" data-i18n="settings.largeText">Larger text</button>
       <button type="button" id="high-contrast" aria-pressed="false" data-i18n="settings.highContrast">High contrast</button>
     </div>
